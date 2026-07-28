@@ -58,38 +58,17 @@ export default function ProjectShowcase() {
   };
 
   return (
-    <section className="relative w-full bg-gradient-to-br from-[#020617] via-[#0a0f2c] to-[#020617] py-20 md:py-14 overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute inset-0 opacity-30">
-        <div 
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `
-              repeating-linear-gradient(90deg, rgba(255,147,6,0.03) 0px, rgba(255,147,6,0.03) 1px, transparent 1px, transparent 60px),
-              repeating-linear-gradient(0deg, rgba(255,147,6,0.03) 0px, rgba(255,147,6,0.03) 1px, transparent 1px, transparent 60px)
-            `,
-          }}
-        />
-      </div>
+    <section className="relative w-full bg-gradient-to-b from-black to-white py-20 md:py-14 overflow-hidden">
+      
 
-      {/* Gradient orbs */}
-      <div className="absolute top-20 right-20 w-96 h-96 bg-[#FF9306]/10 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-20 left-20 w-80 h-80 bg-[#FF6A00]/5 rounded-full blur-[100px] pointer-events-none" />
+
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8 z-10">
         {/* Header Section */}
         <div className="text-center mb-10">
-          {/* Logo/Brand Badge */}
-          <div className="w-full flex justify-start">
-            <div className="inline-flex items-center gap-3 bg-white/5 backdrop-blur-sm rounded-full px-5 py-2 border border-white/10 mb-6">
-              <div className="w-2 h-2 rounded-full bg-[#FF9306] animate-pulse" />
-              <span className="text-xs font-medium text-gray-300 tracking-wider">PREMIUM CONSTRUCTION</span>
-            </div>
-          </div>
-
           {/* Title */}
           <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-4">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF9306] to-[#FF6A00]">
+            <span className="text-transparent bg-clip-text bg-[#FF6A00]">
               Tibosltd (by Mjengoman)
             </span>
             <br />
@@ -108,21 +87,21 @@ export default function ProjectShowcase() {
               onClick={() => setViewMode("before")}
               className={`px-8 py-2.5 rounded-full text-sm md:text-base font-medium transition-all duration-300 flex items-center gap-2 ${
                 viewMode === "before"
-                  ? "bg-gradient-to-r from-[#FF9306] to-[#FF6A00] text-white shadow-lg shadow-[#FF9306]/25"
+                  ? "bg-[#FF9306] text-white"
                   : "text-gray-400 hover:text-white"
               }`}
             >
-              <span>📋</span> BEFORE
+              BEFORE
             </button>
             <button
               onClick={() => setViewMode("after")}
               className={`px-8 py-2.5 rounded-full text-sm md:text-base font-medium transition-all duration-300 flex items-center gap-2 ${
                 viewMode === "after"
-                  ? "bg-gradient-to-r from-[#FF9306] to-[#FF6A00] text-white shadow-lg shadow-[#FF9306]/25"
+                  ? "bg-[#FF6A00] text-white"
                   : "text-gray-400 hover:text-white"
               }`}
             >
-              <span>✨</span> AFTER
+              <span></span>AFTER
             </button>
           </div>
         </div>
@@ -146,8 +125,6 @@ export default function ProjectShowcase() {
                   className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
                 />
                 
-                {/* Overlay gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 
                 {/* Category Badge */}
                 <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-md rounded-lg px-3 py-1.5 border border-white/10">
@@ -197,7 +174,7 @@ export default function ProjectShowcase() {
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
                   <button 
                     onClick={() => handleViewProject(project.id)}
-                    className="bg-gradient-to-r from-[#FF9306] to-[#FF6A00] text-black font-semibold px-6 py-2.5 rounded-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 shadow-lg"
+                    className="bg-[#FF9306] text-black font-semibold px-6 py-2.5 rounded-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 shadow-lg"
                   >
                     View Project
                   </button>
@@ -238,8 +215,8 @@ export default function ProjectShowcase() {
                 {/* Stats */}
                 <div className="flex items-center justify-between mt-4 pt-4 border-t border-white/10">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-full bg-[#FF9306]/20 flex items-center justify-center">
-                      <span className="text-[#FF9306] text-xs font-bold">✓</span>
+                    <div className="w-7 h-7 rounded-full  flex items-center justify-center">
+                      <span className="text-[#FF9306] text-xs font-bold">*</span>
                     </div>
                     <span className="text-gray-500 text-xs">Quality Assured</span>
                   </div>
@@ -257,46 +234,15 @@ export default function ProjectShowcase() {
 
         {/* View All Projects Button */}
         <div className="text-center mt-16">
-          <button className="group relative bg-gradient-to-r from-[#FF6A00] to-[#FF9306] px-10 py-4 text-white font-semibold rounded-xl hover:shadow-2xl hover:shadow-amber-500/30 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] overflow-hidden">
+          <button className="group relative bg-[#FF6A00] px-10 py-4 text-white font-bold rounded-xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] overflow-hidden">
             <span className="relative z-10 flex items-center gap-2">
               <Link to='/portfolio'>View All Projects</Link>
               <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </span>
-            <div className="absolute inset-0 bg-gradient-to-r from-[#FF9306] to-[#FF6A00] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            
           </button>
-        </div>
-
-        {/* Trust Indicators */}
-        <div className="flex flex-wrap justify-center gap-8 mt-16 pt-8 border-t border-white/10">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#FF9306]/10 flex items-center justify-center">
-              <span className="text-[#FF9306] text-xl">🏆</span>
-            </div>
-            <div>
-              <p className="text-white font-semibold">250+</p>
-              <p className="text-gray-500 text-xs">Projects Completed</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#FF9306]/10 flex items-center justify-center">
-              <span className="text-[#FF9306] text-xl">⭐</span>
-            </div>
-            <div>
-              <p className="text-white font-semibold">4.9/5</p>
-              <p className="text-gray-500 text-xs">Client Rating</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#FF9306]/10 flex items-center justify-center">
-              <span className="text-[#FF9306] text-xl">🔧</span>
-            </div>
-            <div>
-              <p className="text-white font-semibold">10+ Years</p>
-              <p className="text-gray-500 text-xs">Of Excellence</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>

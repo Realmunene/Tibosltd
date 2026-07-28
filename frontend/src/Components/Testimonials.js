@@ -49,20 +49,7 @@ export default function Testimonials() {
   }, [testimonials.length]);
 
   return (
-    <section className="relative w-full bg-gradient-to-br from-[#020617] via-[#0a0f2c] to-[#020617] py-20 md:py-14 overflow-hidden">
-      {/* Background decorative elements - matching ProjectShowcase */}
-      <div className="absolute inset-0 opacity-30">
-        <div 
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `
-              repeating-linear-gradient(90deg, rgba(255,147,6,0.03) 0px, rgba(255,147,6,0.03) 1px, transparent 1px, transparent 60px),
-              repeating-linear-gradient(0deg, rgba(255,147,6,0.03) 0px, rgba(255,147,6,0.03) 1px, transparent 1px, transparent 60px)
-            `,
-          }}
-        />
-      </div>
-
+    <section className="relative w-full bg-white py-20 md:py-14 overflow-hidden">
       {/* Gradient orbs */}
       <div className="absolute top-20 left-20 w-96 h-96 bg-[#FF9306]/5 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-20 right-20 w-80 h-80 bg-[#FF6A00]/5 rounded-full blur-[100px] pointer-events-none" />
@@ -70,24 +57,17 @@ export default function Testimonials() {
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8 z-10">
         {/* Header Section */}
         <div className="text-center mb-16">
-          {/* Badge */}
-          <div className="w-full flex justify-start">
-          <div className="inline-flex items-center gap-3 bg-white/5 backdrop-blur-sm rounded-full px-5 py-2 border border-white/10 mb-6">
-            <div className="w-2 h-2 rounded-full bg-[#FF9306] animate-pulse" />
-            <span className="text-xs font-medium text-gray-300 tracking-wider">CLIENT FEEDBACK</span>
-          </div>
-          </div>
-
+        
           {/* Title */}
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-2">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF9306] to-[#FF6A00]">
+            <span className="text-black">
               Testimonials
             </span>
             <br />
-            <span className="text-white">from Satisfied Clients</span>
+            <span className="text-[#FF6A00]">from Satisfied Clients</span>
           </h2>
           
-          <p className="text-gray-400 max-w-2xl mx-auto mt-6 text-lg">
+          <p className="text-gray-900 max-w-2xl mx-auto mt-6 text-lg">
             Real stories from homeowners and businesses who trusted us with their dreams
           </p>
         </div>

@@ -14,6 +14,7 @@ import {
   faReceipt,
   faFileInvoiceDollar,
   faCalendarAlt,
+  faArrowUp,
 } from "@fortawesome/free-solid-svg-icons";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -28,6 +29,7 @@ export default function Navbar({
 }) {
   const [showMenu, setShowMenu] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const navigate = useNavigate();
   const userMenuRef = useRef(null);
 
@@ -36,8 +38,6 @@ export default function Navbar({
   const [showEstimators, setShowEstimators] = useState(false);
   const buildNowTimeoutRef = useRef(null);
   const estimatorsTimeoutRef = useRef(null);
-  const buildNowHoverRef = useRef(null);
-  const estimatorsHoverRef = useRef(null);
 
   // --- Helper to get user display name ---
   const getDisplayName = (u) => {
@@ -52,7 +52,7 @@ export default function Navbar({
   // --- Helper to get admin display name ---
   const getAdminDisplayName = (admin) => {
     if (!admin) return null;
-    return admin.name || admin.email.split('@')[0];
+    return admin.name || admin.email?.split('@')[0];
   };
   const adminDisplayName = getAdminDisplayName(admin);
 
@@ -66,6 +66,38 @@ export default function Navbar({
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  // --- Handle Back to Top button visibility ---
+  useEffect(() => {
+    const handleScroll = () => {
+      // Get the navbar element position
+      const navbar = document.getElementById('main-navbar');
+      if (navbar) {
+        const navbarRect = navbar.getBoundingClientRect();
+        // Show button when navbar is completely out of view (scrolled past)
+        if (navbarRect.bottom < 0) {
+          setShowBackToTop(true);
+        } else {
+          setShowBackToTop(false);
+        }
+      }
+    };
+
+    // Check on mount
+    handleScroll();
+
+    // Add scroll listener
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // --- Scroll to top function ---
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  };
 
   // --- Navigation handlers ---
   const handleHomeClick = () => {
@@ -149,7 +181,7 @@ export default function Navbar({
     navigate("/");
   };
 
-  // Dropdown handlers with delay - FIXED for desktop
+  // Dropdown handlers with delay
   const handleBuildNowMouseEnter = () => {
     if (buildNowTimeoutRef.current) clearTimeout(buildNowTimeoutRef.current);
     setShowBuildNow(true);
@@ -226,185 +258,348 @@ export default function Navbar({
   };
 
   return (
-    <div className="sticky top-0 left-0 w-full bg-white/75 backdrop-blur-sm shadow-lg border-b border-gray-200 z-50">
-      {/* Main Navbar Container */}
-      <div className="w-full bg-white shadow-md px-8 py-4 flex items-center justify-between z-40">
-        {/* Logo */}
-        <div className="flex items-center space-x-3">
-          <Link
-            to="/"
-            className="flex items-center space-x-3 focus:outline-none group"
-            onClick={() => {
-              setActiveSection("home");
-              setShowMenu(false);
-            }}
-          >
-            <img
-              src={logo}
-              alt="Tibos Logo"
-              className="h-20 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-            />
-            <span className="text-4xl font-bold bg-gradient-to-r from-orange-600 to-orange-900 bg-clip-text text-transparent hidden sm:inline-block">
-              Tibos Limited
-            </span>
-          </Link>
-        </div>
+    <>
+      {/* ================= BACK TO TOP BUTTON ================= */}
+      <button
+        onClick={scrollToTop}
+        className={`fixed bottom-8 left-8 z-50 flex items-center justify-center w-14 h-14 rounded-full bg-[#FF9306] text-black shadow-lg hover:bg-[#e68400] hover:scale-110 transition-all duration-300 ${
+          showBackToTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-16 pointer-events-none'
+        }`}
+        aria-label="Back to top"
+      >
+        <FontAwesomeIcon icon={faArrowUp} className="text-xl" />
+      </button>
 
-        {/* Center Menu - Desktop */}
-        <div className="hidden lg:flex space-x-8 font-medium">
-          {/* Build Now Dropdown */}
-          <div 
-            className="relative"
-            onMouseEnter={handleBuildNowMouseEnter}
-            onMouseLeave={handleBuildNowMouseLeave}
-          >
-            <button className="hover:text-[#FF9306] transition-colors duration-200 py-2">
-              Build Now
-            </button>
+      {/* ================= MAIN NAVBAR ================= */}
+      <div id="main-navbar" className="w-full bg-transparent">
+        
+        {/* ===================== CLEAR NAVBAR ===================== */}
+        <div className="mx-auto mt-1 w-[96%] max-w-[1550px] rounded-lg bg-white/10 backdrop-blur-md">
 
-            {showBuildNow && (
-              <div className="absolute left-0 bg-white shadow-lg mt-2 p-4 w-64 rounded-lg z-50 border border-gray-100">
-                <div onClick={() => handleBuildNowItemClick("/rural-investments")} className="hover:text-[#FF9306] cursor-pointer py-1 transition-colors duration-200">Rural Investments</div>
-                <div onClick={() => handleBuildNowItemClick("/urban-investments")} className="hover:text-[#FF9306] cursor-pointer py-1 transition-colors duration-200">Urban Investments</div>
-                <div onClick={() => handleBuildNowItemClick("/backyard-renaissance")} className="hover:text-[#FF9306] cursor-pointer py-1 transition-colors duration-200">Backyard Renaissance</div>
-                <div onClick={() => handleBuildNowItemClick("/joint-venture")} className="hover:text-[#FF9306] cursor-pointer py-1 transition-colors duration-200">Joint Venture Development</div>
-                <div onClick={() => handleBuildNowItemClick("/nmtp")} className="hover:text-[#FF9306] cursor-pointer py-1 transition-colors duration-200">Nunua Materials Tujenge Pamoja (NMTP)</div>
-                <div onClick={() => handleBuildNowItemClick("/spi")} className="hover:text-[#FF9306] cursor-pointer py-1 transition-colors duration-200">Small Parks Initiative (SPI)</div>
-              </div>
-            )}
-          </div>
+          <div className="flex h-[88px] items-center justify-between px-4 sm:px-8 lg:px-10">
 
-          {/* Estimators Dropdown */}
-          <div 
-            className="relative"
-            onMouseEnter={handleEstimatorsMouseEnter}
-            onMouseLeave={handleEstimatorsMouseLeave}
-          >
-            <button className="hover:text-[#FF9306] transition-colors duration-200 py-2">
-              Building Costs & Estimators
-            </button>
-
-            {showEstimators && (
-              <div className="absolute left-0 bg-white shadow-lg mt-2 p-4 w-80 rounded-lg z-50 border border-gray-100">
-                <div onClick={() => handleEstimatorItemClick("/maisonette-cost")} className="hover:text-[#FF9306] cursor-pointer py-1 transition-colors duration-200">Tibos Maisonette Cost Distribution</div>
-                <div onClick={() => handleEstimatorItemClick("/52-week-challenge")} className="hover:text-[#FF9306] cursor-pointer py-1 transition-colors duration-200">Tibos 52 Week Housing Challenge</div>
-                <div onClick={() => handleEstimatorItemClick("/perimeter-wall-calculator")} className="hover:text-[#FF9306] cursor-pointer py-1 transition-colors duration-200">Tibos Perimeter Wall Cost Calculator</div>
-              </div>
-            )}
-          </div>
-
-          <div onClick={handlePortfolioClick} className="hover:text-[#FF9306] cursor-pointer transition-colors duration-200 py-2">Portfolio</div>
-          <div onClick={handleAboutClick} className="hover:text-[#FF9306] cursor-pointer transition-colors duration-200 py-2">About Us</div>
-          <div onClick={handleBlogClick} className="hover:text-[#FF9306] cursor-pointer transition-colors duration-200 py-2">Blog</div>
-        </div>
-
-        {/* Right Buttons - Desktop */}
-        <div className="hidden lg:flex">
-          <div className="flex">
-            {/* Request Estimate Button */}
-            <button 
-              onClick={handleRequestEstimate}
-              className="flex flex-col items-center justify-center bg-[#FF6B00] text-black px-6 py-3 hover:bg-[#FF5500] transition-colors duration-200 min-w-[120px]"
-            >
-              <FontAwesomeIcon icon={faFileInvoiceDollar} className="text-2xl mb-2" />
-              <span className="text-xs font-semibold tracking-wide">REQUEST</span>
-              <span className="text-xs font-semibold tracking-wide">ESTIMATE</span>
-            </button>
-
-            {/* Schedule Consultation Button */}
-            <button 
-              onClick={handleScheduleConsultation}
-              className="flex flex-col items-center justify-center bg-[#FF9306] text-black px-6 py-3 hover:bg-[#FF7A00] transition-colors duration-200 min-w-[120px]"
-            >
-              <FontAwesomeIcon icon={faCalendarAlt} className="text-2xl mb-2" />
-              <span className="text-xs font-semibold tracking-wide">SCHEDULE</span>
-              <span className="text-xs font-semibold tracking-wide">CONSULTATION</span>
-            </button>
-          </div>
-        </div>
-
-        {/* HAMBURGER MENU - MOBILE */}
-        <button
-          onClick={() => setShowMenu(!showMenu)}
-          className="lg:hidden text-gray-700 focus:outline-none w-12 h-12 bg-[#FF9306] rounded-full flex items-center justify-center hover:bg-[#FF7A00] transition-colors"
-        >
-          <FontAwesomeIcon 
-            icon={showMenu ? faXmark : faBars} 
-            className="text-black text-xl" 
-          />
-        </button>
-      </div>
-
-      {/* MOBILE MENU CONTENT */}
-      {showMenu && (
-        <div className="lg:hidden bg-white/95 backdrop-blur-sm border-t border-gray-200 shadow-xl">
-          <div className="flex flex-col p-6 space-y-4">
-            {/* Build Now Mobile Section */}
-            <div className="flex flex-col space-y-2">
-              <button 
-                onClick={() => setShowBuildNow(!showBuildNow)}
-                className="flex items-center justify-between text-gray-700 hover:text-[#FF9306] font-medium py-2"
+            {/* ================= LOGO ================= */}
+            <div className="flex items-center shrink-0">
+              <Link
+                to="/"
+                className="flex items-center gap-4 group"
+                onClick={() => {
+                  setActiveSection("home");
+                  setShowMenu(false);
+                }}
               >
-                <span>Build Now</span>
-                <FontAwesomeIcon icon={faChevronDown} className={`text-gray-400 transition-transform duration-200 ${showBuildNow ? 'rotate-180' : ''}`} />
-              </button>
-              {showBuildNow && (
-                <div className="pl-4 space-y-2 border-l-2 border-[#FF9306]">
-                  <div onClick={() => handleBuildNowItemClick("/rural-investments")} className="hover:text-[#FF9306] cursor-pointer py-1">Rural Investments</div>
-                  <div onClick={() => handleBuildNowItemClick("/urban-investments")} className="hover:text-[#FF9306] cursor-pointer py-1">Urban Investments</div>
-                  <div onClick={() => handleBuildNowItemClick("/backyard-renaissance")} className="hover:text-[#FF9306] cursor-pointer py-1">Backyard Renaissance</div>
-                  <div onClick={() => handleBuildNowItemClick("/joint-venture")} className="hover:text-[#FF9306] cursor-pointer py-1">Joint Venture Development</div>
-                  <div onClick={() => handleBuildNowItemClick("/nmtp")} className="hover:text-[#FF9306] cursor-pointer py-1">Nunua Materials Tujenge Pamoja (NMTP)</div>
-                  <div onClick={() => handleBuildNowItemClick("/spi")} className="hover:text-[#FF9306] cursor-pointer py-1">Small Parks Initiative (SPI)</div>
+                <img
+                  src={logo}
+                  alt="Tibos Logo"
+                  className="h-12 sm:h-16 w-auto object-contain transition duration-300 group-hover:scale-105"
+                />
+
+                <div className="hidden sm:block leading-tight">
+                  <h2 className="text-xl sm:text-2xl font-bold tracking-wide text-[#FF6A00]">
+                    TIBOS
+                  </h2>
+                  <p className="text-[10px] sm:text-[11px] uppercase tracking-[3px] sm:tracking-[4px] text-black/60">
+                    Limited
+                  </p>
                 </div>
-              )}
+              </Link>
             </div>
 
-            {/* Estimators Mobile Section */}
-            <div className="flex flex-col space-y-2">
-              <button 
-                onClick={() => setShowEstimators(!showEstimators)}
-                className="flex items-center justify-between text-gray-700 hover:text-[#FF9306] font-medium py-2"
+            {/* ================= DESKTOP NAVIGATION ================= */}
+            <div className="hidden lg:flex items-center gap-6 xl:gap-8 font-medium text-[14px] xl:text-[15px] text-black">
+
+              {/* Build Now */}
+              <div
+                className="relative"
+                onMouseEnter={handleBuildNowMouseEnter}
+                onMouseLeave={handleBuildNowMouseLeave}
               >
-                <span>Building Costs & Estimators</span>
-                <FontAwesomeIcon icon={faChevronDown} className={`text-gray-400 transition-transform duration-200 ${showEstimators ? 'rotate-180' : ''}`} />
-              </button>
-              {showEstimators && (
-                <div className="pl-4 space-y-2 border-l-2 border-[#FF9306]">
-                  <div onClick={() => handleEstimatorItemClick("/maisonette-cost")} className="hover:text-[#FF9306] cursor-pointer py-1">Tibos Maisonette Cost Distribution</div>
-                  <div onClick={() => handleEstimatorItemClick("/52-week-challenge")} className="hover:text-[#FF9306] cursor-pointer py-1">Tibos 52 Week Housing Challenge</div>
-                  <div onClick={() => handleEstimatorItemClick("/perimeter-wall-calculator")} className="hover:text-[#FF9306] cursor-pointer py-1">Tibos Perimeter Wall Cost Calculator</div>
+                <button className="relative py-2 transition-all duration-300 text-black hover:text-black/70 group">
+                  Build Now
+                  <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-black transition-all duration-300 group-hover:w-full"></span>
+                </button>
+
+                {showBuildNow && (
+                  <div className="absolute left-0 top-[58px] w-72 rounded-lg bg-white border border-gray-200 p-3 shadow-xl z-50">
+                    {[
+                      { path: "/rural-investments", label: "Rural Investments" },
+                      { path: "/urban-investments", label: "Urban Investments" },
+                      { path: "/backyard-renaissance", label: "Backyard Renaissance" },
+                      { path: "/joint-venture", label: "Joint Venture Development" },
+                      { path: "/nmtp", label: "Nunua Materials Tujenge Pamoja" },
+                      { path: "/spi", label: "Small Parks Initiative" },
+                    ].map((item) => (
+                      <div
+                        key={item.path}
+                        onClick={() => handleBuildNowItemClick(item.path)}
+                        className="cursor-pointer rounded-lg px-4 py-3 transition-all duration-300 hover:bg-gray-100 text-black"
+                      >
+                        {item.label}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Estimators */}
+              <div
+                className="relative"
+                onMouseEnter={handleEstimatorsMouseEnter}
+                onMouseLeave={handleEstimatorsMouseLeave}
+              >
+                <button className="relative py-2 transition-all duration-300 text-black hover:text-black/70 group">
+                  Building Costs
+                  <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-black transition-all duration-300 group-hover:w-full"></span>
+                </button>
+
+                {showEstimators && (
+                  <div className="absolute left-0 top-[58px] w-80 rounded-lg bg-white border border-gray-200 p-3 shadow-xl z-50">
+                    {[
+                      { path: "/maisonette-cost", label: "Maisonette Cost Distribution" },
+                      { path: "/52-week-challenge", label: "52 Week Housing Challenge" },
+                      { path: "/perimeter-wall-calculator", label: "Perimeter Wall Calculator" },
+                    ].map((item) => (
+                      <div
+                        key={item.path}
+                        onClick={() => handleEstimatorItemClick(item.path)}
+                        className="cursor-pointer rounded-lg px-4 py-3 transition-all duration-300 hover:bg-gray-100 text-black"
+                      >
+                        {item.label}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {[
+                { label: "Portfolio", action: handlePortfolioClick },
+                { label: "About Us", action: handleAboutClick },
+                { label: "Blog", action: handleBlogClick },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  onClick={item.action}
+                  className="cursor-pointer relative py-2 transition-all duration-300 text-black hover:text-black/70 group"
+                >
+                  {item.label}
+                  <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-black transition-all duration-300 group-hover:w-full"></span>
                 </div>
-              )}
+              ))}
             </div>
 
-            <div onClick={handlePortfolioClick} className="hover:text-[#FF9306] cursor-pointer font-medium py-2">Portfolio</div>
-            <div onClick={handleAboutClick} className="hover:text-[#FF9306] cursor-pointer font-medium py-2">About Us</div>
-            <div onClick={handleBlogClick} className="hover:text-[#FF9306] cursor-pointer font-medium py-2">Blog</div>
-
-            {/* Mobile Action Buttons */}
-            <div className="flex pt-4 border-t border-gray-200">
-              <button 
+            {/* ================= RIGHT ACTIONS ================= */}
+            <div className="hidden lg:flex items-center gap-3">
+              {/* Request Estimate */}
+              <button
                 onClick={handleRequestEstimate}
-                className="flex flex-col items-center justify-center bg-[#FF6B00] text-black px-4 py-3 hover:bg-[#FF5500] transition-colors duration-200 flex-1"
+                className="group flex items-center gap-4 rounded-lg bg-black px-4 xl:px-6 py-3 text-white transition-all duration-300 hover:bg-gray-900"
               >
-                <FontAwesomeIcon icon={faFileInvoiceDollar} className="text-xl mb-2" />
-                <span className="text-xs font-semibold tracking-wide">REQUEST</span>
-                <span className="text-xs font-semibold tracking-wide">ESTIMATE</span>
+                <div className="flex h-10 w-10 xl:h-11 xl:w-11 items-center justify-center rounded-lg bg-black text-white">
+                  <FontAwesomeIcon icon={faFileInvoiceDollar} className="text-sm xl:text-base" />
+                </div>
+                <div className="text-left leading-tight">
+                  <p className="text-[9px] xl:text-[10px] uppercase tracking-[2px] xl:tracking-[3px] text-white/60">
+                    Request
+                  </p>
+                  <p className="text-xs xl:text-sm font-semibold uppercase tracking-wide">
+                    Estimate
+                  </p>
+                </div>
               </button>
 
-              <button 
+              {/* Schedule Consultation */}
+              <button
                 onClick={handleScheduleConsultation}
-                className="flex flex-col items-center justify-center bg-[#FF9306] text-black px-4 py-3 hover:bg-[#FF7A00] transition-colors duration-200 flex-1"
+                className="group flex items-center gap-4 rounded-lg bg-[#FF6A00] px-4 xl:px-6 py-3 text-white transition-all duration-300 hover:bg-[#FF9306]"
               >
-                <FontAwesomeIcon icon={faCalendarAlt} className="text-xl mb-2" />
-                <span className="text-xs font-semibold tracking-wide">SCHEDULE</span>
-                <span className="text-xs font-semibold tracking-wide">CONSULTATION</span>
+                <div className="flex h-10 w-10 xl:h-11 xl:w-11 items-center justify-center rounded-lg bg-[#FF6A00]  text-black">
+                  <FontAwesomeIcon icon={faCalendarAlt} className="text-sm xl:text-base" />
+                </div>
+                <div className="text-left leading-tight">
+                  <p className="text-[9px] xl:text-[10px] uppercase tracking-[2px] xl:tracking-[3px] text-black">
+                    Schedule
+                  </p>
+                  <p className="text-xs xl:text-sm font-semibold uppercase tracking-wide">
+                    Consultation
+                  </p>
+                </div>
               </button>
+
+              {/* User Menu */}
+              {(user || admin) && (
+                <div className="relative" ref={userMenuRef}>
+                  <button
+                    onClick={() => setShowUserMenu(!showUserMenu)}
+                    className="flex items-center gap-2 rounded-lg bg-white/10 backdrop-blur-sm px-3 xl:px-4 py-2 text-black hover:bg-white/20 transition-all duration-300"
+                  >
+                    <div className="h-8 w-8 xl:h-9 xl:w-9 rounded-lg bg-black flex items-center justify-center text-white font-bold text-sm">
+                      {admin ? adminDisplayName?.[0]?.toUpperCase() : displayName?.[0]?.toUpperCase()}
+                    </div>
+                    <span className="text-xs xl:text-sm font-medium text-black truncate max-w-[60px] xl:max-w-[100px]">
+                      {admin ? adminDisplayName : displayName}
+                    </span>
+                    <FontAwesomeIcon icon={faChevronDown} className="text-xs text-black/50" />
+                  </button>
+
+                  {showUserMenu && (
+                    <div className="absolute right-0 mt-3 w-56 rounded-lg bg-white border border-gray-200 p-2 shadow-xl z-50">
+                      {admin ? (
+                        <>
+                          <div className="px-4 py-2 text-sm text-gray-500 border-b border-gray-100">
+                            Admin Panel
+                          </div>
+                          <div
+                            onClick={handleAdminDashboard}
+                            className="cursor-pointer rounded-lg px-4 py-3 text-black hover:bg-gray-100 transition-all duration-300"
+                          >
+                            Dashboard
+                          </div>
+                          <div
+                            onClick={handleAdminLogout}
+                            className="cursor-pointer rounded-lg px-4 py-3 text-red-500 hover:bg-red-50 transition-all duration-300"
+                          >
+                            Logout
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <div className="px-4 py-2 text-sm text-gray-500 border-b border-gray-100">
+                            Signed in as <span className="text-black">{displayName}</span>
+                          </div>
+                          <div
+                            onClick={handleMyBookings}
+                            className="cursor-pointer rounded-lg px-4 py-3 text-black hover:bg-gray-100 transition-all duration-300"
+                          >
+                            My Bookings
+                          </div>
+                          <div
+                            onClick={handleLogout}
+                            className="cursor-pointer rounded-lg px-4 py-3 text-red-500 hover:bg-red-50 transition-all duration-300"
+                          >
+                            Logout
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
+
+            {/* Mobile Menu Button - Orange background with full rounded */}
+            <button
+              onClick={() => setShowMenu(!showMenu)}
+              className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#FF9306] lg:hidden hover:bg-[#e68400] transition-all duration-300 shadow-lg"
+            >
+              <FontAwesomeIcon
+                icon={showMenu ? faXmark : faBars}
+                className="text-lg sm:text-xl text-black"
+              />
+            </button>
           </div>
         </div>
-      )}
-    </div>
+
+        {/* MOBILE MENU CONTENT */}
+        {showMenu && (
+          <div className="lg:hidden bg-white/95 backdrop-blur-md mx-auto w-[96%] max-w-[1550px] rounded-b-lg mt-0.5">
+            <div className="flex flex-col p-6 space-y-4">
+              {/* Build Now Mobile Section */}
+              <div className="flex flex-col space-y-2">
+                <button 
+                  onClick={() => setShowBuildNow(!showBuildNow)}
+                  className="flex items-center justify-between text-black hover:text-black/70 font-medium py-2 transition-colors duration-300"
+                >
+                  <span>Build Now</span>
+                  <FontAwesomeIcon icon={faChevronDown} className={`text-black/50 transition-transform duration-300 ${showBuildNow ? 'rotate-180' : ''}`} />
+                </button>
+                {showBuildNow && (
+                  <div className="pl-4 space-y-2 border-l-2 border-black">
+                    {[
+                      { path: "/rural-investments", label: "Rural Investments" },
+                      { path: "/urban-investments", label: "Urban Investments" },
+                      { path: "/backyard-renaissance", label: "Backyard Renaissance" },
+                      { path: "/joint-venture", label: "Joint Venture Development" },
+                      { path: "/nmtp", label: "NMTP" },
+                      { path: "/spi", label: "SPI" },
+                    ].map((item) => (
+                      <div 
+                        key={item.path}
+                        onClick={() => handleBuildNowItemClick(item.path)} 
+                        className="hover:text-black/70 cursor-pointer py-2 text-black hover:pl-2 transition-all duration-300"
+                      >
+                        {item.label}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Estimators Mobile Section */}
+              <div className="flex flex-col space-y-2">
+                <button 
+                  onClick={() => setShowEstimators(!showEstimators)}
+                  className="flex items-center justify-between text-black hover:text-black/70 font-medium py-2 transition-colors duration-300"
+                >
+                  <span>Building Costs</span>
+                  <FontAwesomeIcon icon={faChevronDown} className={`text-black/50 transition-transform duration-300 ${showEstimators ? 'rotate-180' : ''}`} />
+                </button>
+                {showEstimators && (
+                  <div className="pl-4 space-y-2 border-l-2 border-black">
+                    {[
+                      { path: "/maisonette-cost", label: "Maisonette Cost" },
+                      { path: "/52-week-challenge", label: "52 Week Challenge" },
+                      { path: "/perimeter-wall-calculator", label: "Perimeter Wall" },
+                    ].map((item) => (
+                      <div 
+                        key={item.path}
+                        onClick={() => handleEstimatorItemClick(item.path)} 
+                        className="hover:text-black/70 cursor-pointer py-2 text-black hover:pl-2 transition-all duration-300"
+                      >
+                        {item.label}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {[
+                { label: "Portfolio", action: handlePortfolioClick },
+                { label: "About Us", action: handleAboutClick },
+                { label: "Blog", action: handleBlogClick },
+              ].map((item) => (
+                <div 
+                  key={item.label}
+                  onClick={item.action} 
+                  className="hover:text-black/70 cursor-pointer font-medium py-2 text-black transition-colors duration-300"
+                >
+                  {item.label}
+                </div>
+              ))}
+
+              {/* Mobile Action Buttons */}
+              <div className="flex pt-4 gap-3 border-t border-gray-200">
+                <button 
+                  onClick={handleRequestEstimate}
+                  className="flex flex-col items-center justify-center bg-black px-4 py-3 rounded-lg flex-1 hover:bg-gray-800 transition-all duration-300"
+                >
+                  <FontAwesomeIcon icon={faFileInvoiceDollar} className="text-xl mb-2 text-white" />
+                  <span className="text-xs font-semibold tracking-wide text-white">REQUEST</span>
+                  <span className="text-xs font-semibold tracking-wide text-white">ESTIMATE</span>
+                </button>
+
+                <button 
+                  onClick={handleScheduleConsultation}
+                  className="flex flex-col items-center justify-center bg-black px-4 py-3 rounded-lg flex-1 hover:bg-gray-800 transition-all duration-300"
+                >
+                  <FontAwesomeIcon icon={faCalendarAlt} className="text-xl mb-2 text-white" />
+                  <span className="text-xs font-semibold tracking-wide text-white">SCHEDULE</span>
+                  <span className="text-xs font-semibold tracking-wide text-white">CONSULTATION</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </>
   );
 }
