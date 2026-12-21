@@ -135,7 +135,7 @@ export default function ProjectShowcase() {
                   </span>
                 </div>
 
-                {/* Mobile Before/After Toggle Button (visible only on mobile) */}
+                {/* Mobile Before/After Toggle Button (visible only on g) */}
                 <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 md:hidden z-20">
                   <div className="bg-black/70 backdrop-blur-md rounded-full p-1 flex gap-1">
                     <button
