@@ -45,7 +45,7 @@ export default function Contact() {
   };
 
   return (
-    <section className="relative w-full bg-gradient-to-br from-[#020617] via-[#0a0f2c] to-[#020617] py-10 md:py-12 overflow-hidden">
+    <section className="relative w-full bg-black py-10 md:py-12 overflow-hidden">
       {/* Background decorative elements */}
       <div className="absolute inset-0 opacity-30">
         <div 
@@ -66,26 +66,18 @@ export default function Contact() {
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8 z-10">
         {/* Header Section */}
         <div className="text-center mb-16">
-          {/* Badge */}
-           <div className="w-full flex justify-start">
-  <div className="inline-flex items-start gap-3 bg-white/5 backdrop-blur-sm rounded-full px-5 py-2 border border-white/10 mb-6">
-    <div className="w-2 h-2 rounded-full bg-[#FF9306] animate-pulse" />
-    <span className="text-xs font-medium text-gray-300 tracking-wider">
-      GET IN TOUCH
-    </span>
-  </div>
-</div>
 
           {/* Title */}
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF9306] to-[#FF6A00]">
+            <span className="text-transparent bg-clip-text bg-white">
               Let's Talk
             </span>
             <br />
-            <span className="text-white">About Your Project</span>
+             <span className="text-white">About</span>
+            <span className="text-[#FF9306]"> Your Project</span>
           </h2>
           
-          <p className="text-gray-400 max-w-2xl mx-auto mt-6 text-lg">
+          <p className="text-white max-w-2xl mx-auto mt-6 text-lg">
             Ready to bring your vision to life? Reach out to us today for a free consultation
           </p>
         </div>
@@ -275,7 +267,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full group relative bg-gradient-to-r from-[#FF6A00] to-[#FF9306] px-6 py-3.5 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-amber-500/20 transition-all duration-300 hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed overflow-hidden"
+                className="w-full group relative bg-[#FF9306] px-6 py-3.5 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-amber-500/20 transition-all duration-300 hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed overflow-hidden"
               >
                 <span className="relative z-10 flex items-center justify-center gap-2">
                   {isSubmitting ? (

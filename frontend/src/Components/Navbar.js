@@ -294,14 +294,14 @@ export default function Navbar({
                   className="h-12 sm:h-16 w-auto object-contain transition duration-300 group-hover:scale-105"
                 />
 
-                <div className="hidden sm:block leading-tight">
+                {/* <div className="hidden sm:block leading-tight">
                   <h2 className="text-xl sm:text-2xl font-bold tracking-wide text-[#FF6A00]">
                     TIBOS
                   </h2>
                   <p className="text-[10px] sm:text-[11px] uppercase tracking-[3px] sm:tracking-[4px] text-black/60">
                     Limited
                   </p>
-                </div>
+                </div> */}
               </Link>
             </div>
 

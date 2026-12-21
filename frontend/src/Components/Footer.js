@@ -72,7 +72,7 @@ const Footer = () => {
     }
   };
   return (
-    <footer className="relative w-full bg-gradient-to-br from-[#020617] via-[#0a0f2c] to-[#020617] overflow-hidden">
+    <footer className="relative w-full bg-black overflow-hidden">
       {/* Background decorative elements */}
       <div className="absolute inset-0 opacity-20">
         <div 
@@ -301,7 +301,7 @@ const Footer = () => {
               <button 
                 type="submit"
                 disabled={newsletterSubmitting}
-                className="w-full bg-gradient-to-r from-[#FF6A00] to-[#FF9306] text-white font-semibold py-2.5 rounded-lg hover:shadow-lg hover:shadow-amber-500/20 transition-all duration-300 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-[#FF9306] text-white font-semibold py-2.5 rounded-lg hover:shadow-lg hover:shadow-amber-500/20 transition-all duration-300 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {newsletterSubmitting ? (
                   <span className="flex items-center justify-center gap-2">

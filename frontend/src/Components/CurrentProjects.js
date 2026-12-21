@@ -102,7 +102,7 @@ export default function CurrentProjects() {
   };
 
   return (
-    <section className="relative w-full bg-gradient-to-br from-[#020617] via-[#0a0f2c] to-[#020617] py-20 md:py-12 overflow-hidden">
+    <section className="relative w-full bg-gradient-to-b from-black to-white py-20 md:py-12 overflow-hidden">
       {/* Background decorative elements */}
       <div className="absolute inset-0 opacity-30">
         <div 
@@ -123,30 +123,21 @@ export default function CurrentProjects() {
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8 z-10">
         {/* Header Section */}
         <div className="text-center mb-16">
-          {/* Badge */}
-          <div className="w-full flex justify-start">
-          <div className="inline-flex items-center gap-3 bg-white/5 backdrop-blur-sm rounded-full px-5 py-2 border border-white/10 mb-6">
-            <div className="w-2 h-2 rounded-full bg-[#FF9306] animate-pulse" />
-            <span className="text-xs font-medium text-gray-300 tracking-wider">ONGOING DEVELOPMENTS</span>
-          </div>
-          </div>
           {/* Title */}
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF9306] to-[#FF6A00]">
-              Tibos
-            </span>
-            <br />
-            <span className="text-white">Current Projects</span>
+            <span className="text-transparent bg-clip-text bg-[#FF9306]">
+              Tibos</span> 
+            <span className="text-white"> Current Projects</span>
           </h2>
           
-          <p className="text-gray-400 max-w-2xl mx-auto mt-6 text-lg">
+          <p className="text-white max-w-2xl mx-auto mt-6 text-lg">
             Shaping the future through innovative construction and exceptional craftsmanship
           </p>
         </div>
 
         {/* Featured Project Carousel */}
         <div className="mb-20">
-          <div className="relative bg-white/5 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10">
+          <div className="relative bg-white backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10">
             <div className="grid lg:grid-cols-2 gap-0">
               {/* Image Section */}
               <div className="relative h-[400px] lg:h-auto overflow-hidden">
@@ -158,7 +149,7 @@ export default function CurrentProjects() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent lg:bg-gradient-to-r" />
                 
                 {/* Status Badge */}
-                <div className="absolute top-4 left-4 bg-gradient-to-r from-[#FF9306] to-[#FF6A00] rounded-lg px-4 py-2">
+                <div className="absolute top-4 left-4 bg-[#FF9306] rounded-lg px-4 py-2">
                   <span className="text-black font-bold text-sm">FEATURED PROJECT</span>
                 </div>
               </div>
@@ -167,15 +158,15 @@ export default function CurrentProjects() {
               <div className="p-8 lg:p-10 flex flex-col justify-center">
                 <div className="flex items-center gap-2 mb-4">
                   <span className="text-[#FF9306] text-sm font-semibold">{currentProjects[currentSlide].type}</span>
-                  <span className="text-gray-500 text-xs">•</span>
-                  <span className="text-gray-400 text-sm">{currentProjects[currentSlide].location}</span>
+                  <span className="text-black text-xs">•</span>
+                  <span className="text-black text-sm">{currentProjects[currentSlide].location}</span>
                 </div>
 
-                <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
+                <h3 className="text-2xl md:text-3xl font-bold text-black mb-4">
                   {currentProjects[currentSlide].title}
                 </h3>
 
-                <p className="text-gray-300 text-base leading-relaxed mb-6">
+                <p className="text-black text-base leading-relaxed mb-6">
                   {currentProjects[currentSlide].description}
                 </p>
 
@@ -184,7 +175,7 @@ export default function CurrentProjects() {
                   {currentProjects[currentSlide].features.map((feature, idx) => (
                     <span
                       key={idx}
-                      className="text-xs bg-white/10 text-gray-300 px-3 py-1 rounded-full border border-white/10"
+                      className="text-xs bg-white/10 text-black px-3 py-1 rounded-full border border-white/10"
                     >
                       {feature}
                     </span>
@@ -194,7 +185,7 @@ export default function CurrentProjects() {
                 {/* Progress Bar */}
                 <div className="mb-6">
                   <div className="flex justify-between text-sm mb-2">
-                    <span className="text-gray-400">Construction Progress</span>
+                    <span className="text-gray">Construction Progress</span>
                     <span className="text-[#FF9306] font-semibold">{currentProjects[currentSlide].progress}%</span>
                   </div>
                   <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden">
@@ -203,14 +194,14 @@ export default function CurrentProjects() {
                       style={{ width: `${currentProjects[currentSlide].progress}%` }}
                     />
                   </div>
-                  <div className="flex justify-between text-xs text-gray-500 mt-2">
+                  <div className="flex justify-between text-xs text-gray mt-2">
                     <span>Started: Q1 2024</span>
                     <span>Est. Completion: {currentProjects[currentSlide].completionDate}</span>
                   </div>
                 </div>
 
                 {/* CTA Button */}
-                <button className="group relative bg-gradient-to-r from-[#FF6A00] to-[#FF9306] px-6 py-2.5 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-amber-500/20 transition-all duration-300 w-fit">
+                <button className="group relative bg-[#FF9306] px-6 py-2.5 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-amber-500/20 transition-all duration-300 w-fit">
                   <span className="relative z-10 flex items-center gap-2">
                     View Project Details
                     <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -243,7 +234,7 @@ export default function CurrentProjects() {
           {currentProjects.map((project, index) => (
             <div
               key={project.id}
-              className="group relative bg-white/5 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10 hover:border-[#FF9306]/40 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-[#FF9306]/10 cursor-pointer"
+              className="group relative bg-white backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10 hover:border-[#FF9306]/40 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-[#FF9306]/10 cursor-pointer"
               style={{ animationDelay: `${index * 100}ms` }}
               onClick={() => setSelectedProject(selectedProject === project.id ? null : project.id)}
             >
@@ -264,7 +255,7 @@ export default function CurrentProjects() {
                 </div>
 
                 {/* Status Tag */}
-                <div className="absolute bottom-4 left-4 bg-gradient-to-r from-[#FF9306] to-[#FF6A00] rounded-lg px-3 py-1">
+                <div className="absolute bottom-4 left-4 bg-[#FF9306] rounded-lg px-3 py-1">
                   <span className="text-black text-xs font-bold">{project.status}</span>
                 </div>
               </div>
@@ -272,20 +263,20 @@ export default function CurrentProjects() {
               {/* Content */}
               <div className="p-5">
                 <div className="flex items-center justify-between mb-2">
-                  <h3 className="text-lg md:text-xl font-bold text-white group-hover:text-[#FF9306] transition-colors">
+                  <h3 className="text-lg md:text-xl font-bold text-black group-hover:text-[#FF9306] transition-colors">
                     {project.title}
                   </h3>
                 </div>
                 
-                <div className="flex items-center gap-2 text-gray-400 text-xs mb-3">
-                  <svg className="w-3 h-3 text-[#FF9306]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="flex items-center gap-2 text-black text-xs mb-3">
+                  <svg className="w-3 h-3 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
                   <span>{project.location}</span>
                 </div>
 
-                <p className="text-gray-400 text-xs mb-3 line-clamp-2">
+                <p className="text-black text-xs mb-3 line-clamp-2">
                   {project.type}
                 </p>
 
@@ -330,7 +321,7 @@ export default function CurrentProjects() {
 
         {/* View All Projects Button */}
         <div className="text-center mt-12">
-          <button className="group relative bg-white/5 backdrop-blur-sm border border-[#FF9306]/30 px-8 py-3 text-white font-semibold rounded-lg hover:bg-[#FF9306]/10 hover:border-[#FF9306] transition-all duration-300">
+          <button className="group relative bg-black backdrop-blur-sm border border-[#FF9306]/30 px-8 py-3 text-white font-semibold rounded-lg hover:bg-grey-10 hover:border-[#FF9306] transition-all duration-300">
             <Link to='/portfolio'><span className="relative z-10 flex items-center gap-2">
               View All Projects
               <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -338,36 +329,6 @@ export default function CurrentProjects() {
               </svg>
             </span></Link>
           </button>
-        </div>
-
-        {/* Statistics Banner */}
-        <div className="mt-16 bg-gradient-to-r from-[#FF9306]/10 to-[#FF6A00]/10 rounded-2xl p-8 border border-[#FF9306]/20">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div>
-              <div className="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#FF9306] to-[#FF6A00]">
-                6+
-              </div>
-              <p className="text-gray-400 text-sm mt-1">Active Projects</p>
-            </div>
-            <div>
-              <div className="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#FF9306] to-[#FF6A00]">
-                500+
-              </div>
-              <p className="text-gray-400 text-sm mt-1">Jobs Created</p>
-            </div>
-            <div>
-              <div className="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#FF9306] to-[#FF6A00]">
-                100K+
-              </div>
-              <p className="text-gray-400 text-sm mt-1">Sq Ft Under Construction</p>
-            </div>
-            <div>
-              <div className="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#FF9306] to-[#FF6A00]">
-                15+
-              </div>
-              <p className="text-gray-400 text-sm mt-1">Years Experience</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>

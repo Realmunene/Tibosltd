@@ -64,7 +64,10 @@ export default function Testimonials() {
               Testimonials
             </span>
             <br />
-            <span className="text-[#FF6A00]">from Satisfied Clients</span>
+            <span className="text-black">
+              from
+            </span>
+            <span className="text-[#FF6A00]"> Satisfied Clients</span>
           </h2>
           
           <p className="text-gray-900 max-w-2xl mx-auto mt-6 text-lg">
@@ -116,21 +119,21 @@ export default function Testimonials() {
                         ))}
                       </div>
                       
-                      <p className="text-gray-300 text-lg leading-relaxed italic">
+                      <p className="text-black text-lg leading-relaxed italic">
                         "{testimonial.text}"
                       </p>
                       
                       <div className="pt-4">
-                        <h3 className="text-2xl font-bold text-white mb-1 group-hover:text-[#FF9306] transition-colors">
+                        <h3 className="text-2xl font-bold text-black mb-1 group-hover:text-[#FF9306] transition-colors">
                           {testimonial.name}
                         </h3>
                         <p className="text-[#FF9306] text-sm font-medium">{testimonial.location}</p>
-                        <p className="text-gray-500 text-sm mt-2">{testimonial.project}</p>
+                        <p className="text-black text-sm mt-2">{testimonial.project}</p>
                       </div>
 
                       {/* Signature line */}
                       <div className="flex items-center gap-3 pt-4">
-                        <div className="w-12 h-px bg-gradient-to-r from-[#FF9306] to-transparent" />
+                        <div className="w-12 h-px bg-gradient-to-r from-black to-transparent" />
                         <span className="text-gray-500 text-xs tracking-wider">SATISFIED CLIENT</span>
                       </div>
                     </div>
@@ -147,21 +150,21 @@ export default function Testimonials() {
                         ))}
                       </div>
                       
-                      <p className="text-gray-300 text-lg leading-relaxed italic">
+                      <p className="text-black text-lg leading-relaxed italic">
                         "{testimonial.text}"
                       </p>
                       
                       <div className="pt-4">
-                        <h3 className="text-2xl font-bold text-white mb-1 group-hover:text-[#FF9306] transition-colors">
+                        <h3 className="text-2xl font-bold text-black mb-1 group-hover:text-[#FF9306] transition-colors">
                           {testimonial.name}
                         </h3>
                         <p className="text-[#FF9306] text-sm font-medium">{testimonial.location}</p>
-                        <p className="text-gray-500 text-sm mt-2">{testimonial.project}</p>
+                        <p className="text-black text-sm mt-2">{testimonial.project}</p>
                       </div>
 
                       {/* Signature line */}
                       <div className="flex items-center gap-3 pt-4">
-                        <div className="w-12 h-px bg-gradient-to-r from-[#FF9306] to-transparent" />
+                        <div className="w-12 h-px bg-gradient-to-r from-black to-transparent" />
                         <span className="text-gray-500 text-xs tracking-wider">SATISFIED CLIENT</span>
                       </div>
                     </div>
@@ -213,7 +216,7 @@ export default function Testimonials() {
                 ))}
               </div>
 
-              <p className="text-gray-300 text-base leading-relaxed italic mb-6">
+              <p className="text-black text-base leading-relaxed italic mb-6">
                 "{testimonials[activeIndex].text}"
               </p>
 
@@ -240,49 +243,6 @@ export default function Testimonials() {
               ))}
             </div>
           </div>
-        </div>
-
-        {/* Stats Section */}
-        <div className="mt-20 pt-12 border-t border-white/10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div className="space-y-2">
-              <div className="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#FF9306] to-[#FF6A00]">
-                98%
-              </div>
-              <p className="text-gray-400 text-sm">Client Satisfaction</p>
-            </div>
-            <div className="space-y-2">
-              <div className="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#FF9306] to-[#FF6A00]">
-                150+
-              </div>
-              <p className="text-gray-400 text-sm">Happy Clients</p>
-            </div>
-            <div className="space-y-2">
-              <div className="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#FF9306] to-[#FF6A00]">
-                4.9
-              </div>
-              <p className="text-gray-400 text-sm">Average Rating</p>
-            </div>
-            <div className="space-y-2">
-              <div className="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#FF9306] to-[#FF6A00]">
-                100%
-              </div>
-              <p className="text-gray-400 text-sm">On-Time Delivery</p>
-            </div>
-          </div>
-        </div>
-
-        {/* CTA */}
-        <div className="text-center mt-12">
-          <button className="group relative bg-white/5 backdrop-blur-sm border border-[#FF9306]/30 px-8 py-3 text-white font-semibold rounded-lg hover:bg-[#FF9306]/10 hover:border-[#FF9306] transition-all duration-300">
-            <Link to='/blog'>
-            <span className="relative z-10 flex items-center gap-2">
-              Read More Success Stories
-              <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </span></Link>
-          </button>
         </div>
       </div>
     </section>

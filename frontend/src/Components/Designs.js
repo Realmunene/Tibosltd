@@ -172,7 +172,7 @@ const handleNewsletterSubmit = async (e) => {
 };
 
   return (
-    <section className="relative w-full bg-gradient-to-br from-[#020617] via-[#0a0f2c] to-[#020617] py-20 md:py-12 overflow-hidden">
+    <section className="relative w-full bg-gradient-to-b from-white to-black py-20 md:py-12 overflow-hidden">
       {/* Background decorative elements */}
       <div className="absolute inset-0 opacity-30">
         <div 
@@ -195,10 +195,6 @@ const handleNewsletterSubmit = async (e) => {
         <div className="text-center mb-16">
           {/* Badge */}
           <div className="w-full flex justify-start">
-          <div className="inline-flex items-center gap-3 bg-white/5 backdrop-blur-sm rounded-full px-5 py-2 border border-white/10 mb-6">
-            <div className="w-2 h-2 rounded-full bg-[#FF9306] animate-pulse" />
-            <span className="text-xs font-medium text-gray-300 tracking-wider">WEEKLY INSPIRATION</span>
-          </div>
           </div>
           {/* Title */}
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
@@ -206,10 +202,10 @@ const handleNewsletterSubmit = async (e) => {
               Designs
             </span>
             <br />
-            <span className="text-white">of The Week!</span>
+            <span className="text-black">of The Week!</span>
           </h2>
           
-          <p className="text-gray-400 max-w-2xl mx-auto mt-6 text-lg">
+          <p className="text-black max-w-2xl mx-auto mt-6 text-lg">
             Discover our most innovative and inspiring architectural designs, updated weekly
           </p>
         </div>
@@ -228,8 +224,8 @@ const handleNewsletterSubmit = async (e) => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent lg:bg-gradient-to-r" />
                 
                 {/* Featured Badge */}
-                <div className="absolute top-4 left-4 bg-gradient-to-r from-[#FF9306] to-[#FF6A00] rounded-lg px-4 py-2">
-                  <span className="text-black font-bold text-sm">🌟 DESIGN OF THE WEEK</span>
+                <div className="absolute top-4 left-4 bg-[#FF9306] rounded-lg px-4 py-2">
+                  <span className="text-black font-bold text-sm">DESIGN OF THE WEEK</span>
                 </div>
 
                 {/* Zoom Icon */}
@@ -241,13 +237,13 @@ const handleNewsletterSubmit = async (e) => {
               </div>
 
               {/* Content Section */}
-              <div className="p-8 lg:p-10 flex flex-col justify-center">
+              <div className="p-8 lg:p-10 bg-black flex flex-col justify-center">
                 <div className="flex items-center gap-2 mb-4 flex-wrap">
                   <span className="text-[#FF9306] text-sm font-semibold">{designs[currentSlide].category}</span>
-                  <span className="text-gray-500 text-xs">•</span>
-                  <span className="text-gray-400 text-sm">{designs[currentSlide].location}</span>
-                  <span className="text-gray-500 text-xs">•</span>
-                  <span className="text-gray-400 text-sm">{designs[currentSlide].area}</span>
+                  <span className="text-white text-xs">•</span>
+                  <span className="text-white text-sm">{designs[currentSlide].location}</span>
+                  <span className="text-white text-xs">•</span>
+                  <span className="text-white text-sm">{designs[currentSlide].area}</span>
                 </div>
 
                 <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
@@ -295,7 +291,7 @@ const handleNewsletterSubmit = async (e) => {
                   {designs[currentSlide].tags.map((tag, idx) => (
                     <span
                       key={idx}
-                      className="text-xs bg-[#FF9306]/10 text-[#FF9306] px-2 py-1 rounded border border-[#FF9306]/20"
+                      className="text-xs bg-grey/10 text-white px-2 py-1 rounded border border-white/20"
                     >
                       #{tag}
                     </span>
@@ -304,7 +300,7 @@ const handleNewsletterSubmit = async (e) => {
 
                 {/* CTA Buttons */}
                 <div className="flex gap-3">
-                  <button className="group relative bg-gradient-to-r from-[#FF6A00] to-[#FF9306] px-6 py-2.5 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-amber-500/20 transition-all duration-300">
+                  <button className="group relative bg-[#FF9306] px-6 py-2.5 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-amber-500/20 transition-all duration-300">
                     <span className="relative z-10 flex items-center gap-2">
                       Request Design
                       <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -359,7 +355,7 @@ const handleNewsletterSubmit = async (e) => {
           {designs.map((design, index) => (
             <div
               key={design.id}
-              className="group relative bg-white/5 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10 hover:border-[#FF9306]/40 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-[#FF9306]/10 cursor-pointer"
+              className="group relative bg-black backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10 hover:border-white transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-black cursor-pointer"
               style={{ animationDelay: `${index * 100}ms` }}
               onMouseEnter={() => setSelectedDesign(design.id)}
               onMouseLeave={() => setSelectedDesign(null)}
@@ -380,14 +376,6 @@ const handleNewsletterSubmit = async (e) => {
                 <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-md rounded-lg px-3 py-1.5 border border-white/10">
                   <span className="text-[#FF9306] text-xs font-semibold">{design.category}</span>
                 </div>
-
-                {/* Popularity Badge */}
-                <div className="absolute top-4 right-4 bg-gradient-to-r from-[#FF9306]/90 to-[#FF6A00]/90 rounded-lg px-3 py-1.5">
-                  <span className="text-black text-xs font-bold flex items-center gap-1">
-                    <span>⭐</span> Trending
-                  </span>
-                </div>
-
                 {/* Quick View Button */}
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
                   <button 
@@ -416,7 +404,7 @@ const handleNewsletterSubmit = async (e) => {
                   </div>
                 </div>
                 
-                <div className="flex items-center gap-2 text-gray-400 text-xs mb-2">
+                <div className="flex items-center gap-2 text-white text-xs mb-2">
                   <svg className="w-3 h-3 text-[#FF9306]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -424,18 +412,18 @@ const handleNewsletterSubmit = async (e) => {
                   <span>{design.location}</span>
                 </div>
 
-                <p className="text-gray-400 text-xs mb-3">
+                <p className="text-white text-xs mb-3">
                   {design.area} • {design.completionTime}
                 </p>
 
                 {/* Expanded Details on Hover */}
                 <div className={`overflow-hidden transition-all duration-300 ${selectedDesign === design.id ? 'max-h-32' : 'max-h-0'}`}>
-                  <p className="text-gray-400 text-xs leading-relaxed mb-2">
+                  <p className="text-white text-xs leading-relaxed mb-2">
                     {design.description.substring(0, 100)}...
                   </p>
                   <div className="flex flex-wrap gap-1 mb-2">
                     {design.tags.slice(0, 2).map((tag, idx) => (
-                      <span key={idx} className="text-xs bg-white/5 text-gray-400 px-2 py-0.5 rounded">
+                      <span key={idx} className="text-xs bg-white/5 text-white px-2 py-0.5 rounded">
                         #{tag}
                       </span>
                     ))}
@@ -465,7 +453,7 @@ const handleNewsletterSubmit = async (e) => {
 
         {/* View All Designs Button */}
         <div className="text-center mt-12">
-          <button className="group relative bg-gradient-to-r from-[#FF6A00] to-[#FF9306] px-8 py-3.5 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-amber-500/20 transition-all duration-300 hover:scale-[1.02] overflow-hidden">
+          <button className="group relative bg-[#FF9306] px-8 py-3.5 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-amber-black transition-all duration-300 hover:scale-[1.02] overflow-hidden">
             <Link to='/alldesigns'>
             <span className="relative z-10 flex items-center gap-2">
               View All Designs
@@ -479,12 +467,12 @@ const handleNewsletterSubmit = async (e) => {
         </div>
 
         {/* Newsletter Signup */}
-        <div className="mt-16 bg-gradient-to-r from-[#FF9306]/10 to-[#FF6A00]/10 rounded-2xl p-8 border border-[#FF9306]/20">
+        <div className="mt-16 bg-white rounded-2xl p-8 border border-[#FF9306]/20">
   <div className="text-center">
-    <h3 className="text-2xl font-bold text-white mb-2">
+    <h3 className="text-2xl font-bold text-black mb-2">
       Get Weekly Design Inspiration
     </h3>
-    <p className="text-gray-400 mb-6">
+    <p className="text-black mb-6">
       Subscribe to receive our latest designs and architecture trends
     </p>
     
@@ -512,7 +500,7 @@ const handleNewsletterSubmit = async (e) => {
       <button
         type="submit"
         disabled={newsletterSubmitting}
-        className="bg-gradient-to-r from-[#FF6A00] to-[#FF9306] px-6 py-3 text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300 disabled:opacity-50"
+        className="bg-[#FF9306] px-6 py-3 text-white font-semibold rounded-lg hover:shadow-lg transition-all duration-300 disabled:opacity-50"
       >
         {newsletterSubmitting ? "Subscribing..." : "Subscribe"}
       </button>

@@ -60,22 +60,20 @@ export default function ProjectShowcase() {
   return (
     <section className="relative w-full bg-gradient-to-b from-black to-white py-20 md:py-14 overflow-hidden">
       
-
-
-
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8 z-10">
         {/* Header Section */}
         <div className="text-center mb-10">
-          {/* Title */}
+          {/* Title - solid color only, no text gradient */}
           <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-4">
-            <span className="text-transparent bg-clip-text bg-[#FF6A00]">
-              Tibosltd (by Mjengoman)
+            <span className="text-white">Tibosltd </span>
+            <span className="text-[#FF9306]">
+              (by Mjengoman)
             </span>
             <br />
             <span className="text-white">has done this before</span>
           </h2>
           
-          <p className="text-gray-400 max-w-2xl mx-auto mt-6 text-lg">
+          <p className="text-white max-w-2xl mx-auto mt-6 text-lg">
             Transforming visions into reality with exceptional craftsmanship and attention to detail
           </p>
         </div>
@@ -88,7 +86,7 @@ export default function ProjectShowcase() {
               className={`px-8 py-2.5 rounded-full text-sm md:text-base font-medium transition-all duration-300 flex items-center gap-2 ${
                 viewMode === "before"
                   ? "bg-[#FF9306] text-white"
-                  : "text-gray-400 hover:text-white"
+                  : "text-black-400 hover:text-white"
               }`}
             >
               BEFORE
@@ -98,7 +96,7 @@ export default function ProjectShowcase() {
               className={`px-8 py-2.5 rounded-full text-sm md:text-base font-medium transition-all duration-300 flex items-center gap-2 ${
                 viewMode === "after"
                   ? "bg-[#FF6A00] text-white"
-                  : "text-gray-400 hover:text-white"
+                  : "text-black-400 hover:text-white"
               }`}
             >
               <span></span>AFTER
@@ -125,7 +123,6 @@ export default function ProjectShowcase() {
                   className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
                 />
                 
-                
                 {/* Category Badge */}
                 <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-md rounded-lg px-3 py-1.5 border border-white/10">
                   <span className="text-[#FF9306] text-xs font-semibold">{project.category}</span>
@@ -148,7 +145,7 @@ export default function ProjectShowcase() {
                       }}
                       className={`px-3 py-1 rounded-full text-xs font-medium transition-all duration-300 ${
                         viewMode === "before"
-                          ? "bg-gradient-to-r from-[#FF9306] to-[#FF6A00] text-black"
+                          ? "bg-[#FF9306] text-black"
                           : "text-gray-300 hover:text-white"
                       }`}
                     >
@@ -182,13 +179,13 @@ export default function ProjectShowcase() {
               </div>
 
               {/* Content */}
-              <div className="p-6">
-                <h3 className="text-xl md:text-2xl font-bold text-white mb-2 group-hover:text-[#FF9306] transition-colors">
+              <div className="p-6 bg-white">
+                <h3 className="text-xl md:text-2xl font-bold text-black mb-2 group-hover:text-black transition-colors">
                   {project.title}
                 </h3>
                 
-                <div className="flex items-center gap-2 text-gray-400 text-sm mb-3">
-                  <svg className="w-4 h-4 text-[#FF9306]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="flex items-center gap-2 text-black text-sm mb-3">
+                  <svg className="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
@@ -197,7 +194,7 @@ export default function ProjectShowcase() {
 
                 {/* Description - appears on hover */}
                 <div className={`overflow-hidden transition-all duration-300 ${activeProject === project.id ? 'max-h-24 mt-3' : 'max-h-0'}`}>
-                  <p className="text-gray-400 text-sm leading-relaxed">
+                  <p className="text-black text-sm leading-relaxed">
                     {project.description}
                   </p>
                 </div>
@@ -206,7 +203,7 @@ export default function ProjectShowcase() {
                 <div className="md:hidden mt-4">
                   <button 
                     onClick={() => handleViewProject(project.id)}
-                    className="w-full bg-gradient-to-r from-[#FF6A00] to-[#FF9306] text-white font-semibold py-2 rounded-lg text-sm"
+                    className="w-full bg-[#FF9306] text-white font-semibold py-2 rounded-lg text-sm"
                   >
                     View Project Details
                   </button>
@@ -218,9 +215,9 @@ export default function ProjectShowcase() {
                     <div className="w-7 h-7 rounded-full  flex items-center justify-center">
                       <span className="text-[#FF9306] text-xs font-bold">*</span>
                     </div>
-                    <span className="text-gray-500 text-xs">Quality Assured</span>
+                    <span className="text-black-500 text-xs">Quality Assured</span>
                   </div>
-                  <div className="flex items-center gap-1 text-[#FF9306] text-sm font-medium">
+                  <div className="flex items-center gap-1 text-black text-black font-medium">
                     <Link to='/blog'><span>Learn More</span></Link>
                     <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -234,14 +231,13 @@ export default function ProjectShowcase() {
 
         {/* View All Projects Button */}
         <div className="text-center mt-16">
-          <button className="group relative bg-[#FF6A00] px-10 py-4 text-white font-bold rounded-xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] overflow-hidden">
+          <button className="group relative bg-black px-10 py-4 text-white font-bold rounded-xl transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] overflow-hidden">
             <span className="relative z-10 flex items-center gap-2">
               <Link to='/portfolio'>View All Projects</Link>
               <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </span>
-            
           </button>
         </div>
       </div>

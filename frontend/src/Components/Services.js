@@ -71,7 +71,7 @@ export default function Services() {
   ];
 
   return (
-    <section className="relative w-full bg-gradient-to-br from-[#020617] via-[#0a0f2c] to-[#020617] py-10 md:py-12 overflow-hidden">
+    <section className="relative w-full bg-gradient-to-t from-black to-white py-10 md:py-12 overflow-hidden">
       {/* Background decorative elements */}
       <div className="absolute inset-0 opacity-30">
         <div 
@@ -92,23 +92,18 @@ export default function Services() {
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8 z-10">
         {/* Header Section */}
         <div className="text-center mb-16">
-          {/* Badge */}
-          <div className="w-full flex justify-start">
-          <div className="inline-flex items-center gap-3 bg-white/5 backdrop-blur-sm rounded-full px-5 py-2 border border-white/10 mb-6">
-            <div className="w-2 h-2 rounded-full bg-[#FF9306] animate-pulse" />
-            <span className="text-xs font-medium text-gray-300 tracking-wider">WHAT WE OFFER</span>
-          </div>
-          </div>
           {/* Title */}
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF9306] to-[#FF6A00]">
-              Tibos Infrastructure
+            <span className="text-[#FF9306]">
+              Tibos </span>
+            <span className="text-black">
+               Infrastructure
             </span>
             <br />
-            <span className="text-white">Development Services</span>
+            <span className="text-black">Development Services</span>
           </h2>
           
-          <p className="text-gray-400 max-w-2xl mx-auto mt-6 text-lg">
+          <p className="text-black max-w-2xl mx-auto mt-6 text-lg">
             Comprehensive construction solutions tailored to your needs, delivered with excellence and integrity
           </p>
         </div>
@@ -118,7 +113,7 @@ export default function Services() {
           {services.map((service, index) => (
             <div
               key={service.id}
-              className="group relative bg-white/5 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10 hover:border-[#FF9306]/40 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-[#FF9306]/10"
+              className="group relative bg-white backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10 hover:border-[#FF9306]/40 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-[#FF9306]/10"
               style={{ animationDelay: `${index * 100}ms` }}
               onMouseEnter={() => setActiveService(service.id)}
               onMouseLeave={() => setActiveService(null)}
@@ -132,26 +127,20 @@ export default function Services() {
                 />
                 
                 {/* Overlay Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-                
-                {/* Icon Badge */}
-                <div className="absolute bottom-4 left-4 bg-gradient-to-r from-[#FF9306] to-[#FF6A00] rounded-xl p-2.5 shadow-lg transform transition-transform duration-300 group-hover:scale-110">
-                  <span className="text-2xl">{service.icon}</span>
-                </div>
-
+                <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent" />
                 {/* Category Tag */}
-                <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md rounded-lg px-3 py-1.5 border border-white/10">
+                <div className="absolute top-4 right-4 bg-black backdrop-blur-md rounded-lg px-3 py-1.5 border border-white/10">
                   <span className="text-[#FF9306] text-xs font-semibold">{service.category}</span>
                 </div>
               </div>
 
               {/* Content */}
               <div className="p-6">
-                <h3 className="text-xl md:text-2xl font-bold text-white mb-3 group-hover:text-[#FF9306] transition-colors">
+                <h3 className="text-xl md:text-2xl font-bold text-black mb-3 group-hover:text-[#FF9306] transition-colors">
                   {service.title}
                 </h3>
                 
-                <p className="text-gray-400 text-sm leading-relaxed mb-4">
+                <p className="text-black text-sm leading-relaxed mb-4">
                   {service.description}
                 </p>
 
@@ -161,7 +150,7 @@ export default function Services() {
                     {service.features.map((feature, idx) => (
                       <span
                         key={idx}
-                        className="text-xs bg-[#FF9306]/10 text-[#FF9306] px-2 py-1 rounded-full border border-[#FF9306]/20"
+                        className="text-xs bg-black/10 text-black px-2 py-1 rounded-full border border-white/20"
                       >
                         {feature}
                       </span>
@@ -172,17 +161,16 @@ export default function Services() {
                 {/* Learn More Link */}
                 <div className="flex items-center justify-between pt-4 border-t border-white/10">
                   <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full bg-[#FF9306]/20 flex items-center justify-center">
-                      <svg className="w-3 h-3 text-[#FF9306]" fill="currentColor" viewBox="0 0 24 24">
+                    <div className="w-6 h-6 rounded-full bg-black/20 flex items-center justify-center">
+                      <svg className="w-3 h-3 text-black" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
                       </svg>
                     </div>
-                    <span className="text-gray-500 text-xs">Expert Service</span>
+                    <span className="text-black text-xs">Expert Service</span>
                   </div>
-                  <button className="text-[#FF9306] text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                  <button className="text-black text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
                     <Link to='/blog'> 
-                    Learn More
-                    <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    Learn More<svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
                     </Link>
@@ -196,10 +184,10 @@ export default function Services() {
         {/* Process Section */}
         <div className="mt-3 pt-12">
           <div className="text-center mb-12">
-            <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
-              Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF9306] to-[#FF6A00]">Simple Process</span>
+            <h3 className="text-2xl md:text-3xl font-bold text-[#FF9306] mb-4">
+              Our <span className="text-transparent bg-clip-text bg-white">Simple Process</span>
             </h3>
-            <p className="text-gray-400 max-w-2xl mx-auto">
+            <p className="text-white max-w-2xl mx-auto">
               From concept to completion, we make your construction journey seamless
             </p>
           </div>
@@ -213,85 +201,23 @@ export default function Services() {
             ].map((item, idx) => (
               <div
                 key={idx}
-                className="relative bg-white/5 backdrop-blur-sm rounded-xl p-6 text-center border border-white/10 hover:border-[#FF9306]/40 transition-all duration-300 hover:scale-[1.02] group"
+                className="relative bg-white/5 backdrop-blur-sm rounded-xl p-6 text-center border border-white/10 hover:border-black/40 transition-all duration-300 hover:scale-[1.02] group"
               >
-                <div className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#FF9306] to-[#FF6A00] mb-3">
+                <div className="text-4xl font-bold text-transparent bg-clip-text bg-white mb-3">
                   {item.step}
                 </div>
-                <div className="w-12 h-px bg-gradient-to-r from-[#FF9306] to-transparent mx-auto my-3" />
-                <h4 className="text-white font-semibold mb-2">{item.title}</h4>
-                <p className="text-gray-500 text-sm">{item.desc}</p>
+                <div className="w-12 h-px bg-gradient-to-r from-black to-transparent mx-auto my-3" />
+                <h4 className="text-[#FF9306] font-semibold mb-2">{item.title}</h4>
+                <p className="text-white text-sm">{item.desc}</p>
                 
                 {/* Connecting Line */}
                 {idx < 3 && (
-                  <div className="hidden md:block absolute top-1/2 -right-3 w-6 h-px bg-gradient-to-r from-[#FF9306]/50 to-transparent">
-                    <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#FF9306]" />
+                  <div className="hidden md:block absolute top-1/2 -right-3 w-6 h-px bg-gradient-to-r from-black to-transparent">
+                    <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-white" />
                   </div>
                 )}
               </div>
             ))}
-          </div>
-        </div>
-
-        {/* CTA Banner */}
-        <div className="mt-20 relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#FF9306]/10 to-[#FF6A00]/10 border border-[#FF9306]/20 p-8 md:p-12">
-          {/* Background Pattern */}
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute inset-0" style={{
-              backgroundImage: `radial-gradient(circle at 2px 2px, #FF9306 1px, transparent 1px)`,
-              backgroundSize: '40px 40px'
-            }} />
-          </div>
-
-          <div className="relative text-center">
-            <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
-              Ready to Start Your Project?
-            </h3>
-            <p className="text-gray-300 max-w-2xl mx-auto mb-6">
-              Let's discuss your vision and turn it into reality with our expert team
-            </p>
-            <button className="group relative bg-gradient-to-r from-[#FF6A00] to-[#FF9306] px-8 py-3.5 text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-amber-500/20 transition-all duration-300 hover:scale-[1.02] overflow-hidden">
-              <Link to='/schedule-consultation'>
-              <span className="relative z-10 flex items-center gap-2">
-                Get Free Consultation
-                <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </span>
-              </Link>
-              <div className="absolute inset-0 bg-gradient-to-r from-[#FF9306] to-[#FF6A00] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            </button>
-          </div>
-        </div>
-
-        {/* Trust Indicators */}
-        <div className="flex flex-wrap justify-center gap-8 mt-12 pt-8">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#FF9306]/10 flex items-center justify-center">
-              <span className="text-[#FF9306] text-xl">✓</span>
-            </div>
-            <div>
-              <p className="text-white font-semibold">Licensed & Insured</p>
-              <p className="text-gray-500 text-xs">Fully Certified</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#FF9306]/10 flex items-center justify-center">
-              <span className="text-[#FF9306] text-xl">💎</span>
-            </div>
-            <div>
-              <p className="text-white font-semibold">Quality Guaranteed</p>
-              <p className="text-gray-500 text-xs">Premium Materials</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#FF9306]/10 flex items-center justify-center">
-              <span className="text-[#FF9306] text-xl">⏱️</span>
-            </div>
-            <div>
-              <p className="text-white font-semibold">On-Time Delivery</p>
-              <p className="text-gray-500 text-xs">Project Guarantee</p>
-            </div>
           </div>
         </div>
       </div>
